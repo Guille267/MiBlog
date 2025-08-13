@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Blog{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      /* Mini estilos para que no se vea feo */
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      nav a { margin-right: 12px; text-decoration: none; }
+      .container { max-width: 900px; margin: 0 auto; }
+      .btn { padding: 8px 14px; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; background: #f7f7f7; }
+      .card { border: 1px solid #eee; border-radius: 12px; padding: 16px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+      form p { margin: 8px 0; }
+      ul { padding-left: 18px; }
+      .muted { color: #666; font-size: 0.95rem; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 style="margin: 0;">Mi Blog</h1>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'agregar_autor' %}">Agregar Autor</a>
+      <a href="{% url 'agregar_categoria' %}">Agregar Categoría</a>
+      <a href="{% url 'agregar_post' %}">Agregar Post</a>
+      <a href="{% url 'buscar_post' %}">Buscar Post</a>
+    </nav>
+  </header>
+  <hr>
+
+  {% block content %}{% endblock %}
+
+  <footer class="muted" style="margin-top: 24px;">
+    <hr>
+    <p>Mini blog en Django — patrón MVT</p>
+  </footer>
+</div>
+</body>
+</html>

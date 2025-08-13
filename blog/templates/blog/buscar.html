@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Buscar Post | Mi Blog{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>Buscar Post</h2>
+    <form method="get">
+      {{ form.as_p }}
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+  </div>
+
+  {% if resultados %}
+    <div class="card">
+      <h3>Resultados</h3>
+      <ul>
+        {% for post in resultados %}
+          <li>
+            <strong>{{ post.titulo }}</strong>
+            — {{ post.autor.nombre }}{% if post.categoria %} ({{ post.categoria.nombre }}){% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% elif request.GET.titulo %}
+    <div class="card">
+      <p class="muted">No se encontraron resultados para “{{ request.GET.titulo }}”.</p>
+    </div>
+  {% endif %}
+{% endblock %}
